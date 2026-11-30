@@ -2,6 +2,8 @@
 
 Builds on the four page objects and two independent Day 35 tests, the Day 38 public API check and the Day 39 GitHub Actions workflow.
 
+**Framework walkthrough supplement:** Run the [Framework Basics quote-request exercise](../framework-basics/) to see the test, page object, data, configuration, and report working together in a small local project.
+
 ## Setup and run
 Use Node.js 22.18+ (the recording uses 22.23.2).
 

@@ -41,6 +41,8 @@ Click your day. Read its instructions, then open the file you need.
 | [Day 44](day-44-human-in-the-loop/) | Human in the Loop | Local rejection, fresh approval, reasons and the saved JSON; Slack optional |
 | [Day 45](day-45-evaluating-your-qa-agent/) | Evaluate Your QA Agent Draft | Review four Meridian cases against two reference checks; calculate precision and recall locally |
 
+**Framework walkthrough supplement:** Open [Framework Basics](framework-basics/) for the VS Code quote-request exercise shown in the walkthrough. It runs on your computer and includes the inline test, the organized version, and the Playwright HTML report instructions. Follow along in the [live Playwright Framework Guide](https://playwright-framework-guide.vercel.app/).
+
 **Starting Week 9?** Read [Week 9 start here](week-9-start-here/). All required exercises run locally without a paid API or Slack.
 
 **First quick example:** [Day 20 · 01-test-data.js](day-20-variables/01-test-data.js).
