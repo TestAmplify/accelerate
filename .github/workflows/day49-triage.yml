@@ -1,0 +1,73 @@
+name: Day 49 · Meridian failure triage
+run-name: Day 49 · ${{ inputs.scenario }} · ${{ inputs.analysis }}
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: Which copy of the Meridian practice form?
+        type: choice
+        options: [email-loss, fixed-form]
+        default: email-loss
+      analysis:
+        description: How should the agent review a failure?
+        type: choice
+        options: [rules, simulate-outage, live]
+        default: rules
+
+permissions:
+  contents: read
+
+jobs:
+  morning-handoff:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: qa-agent-lab
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            qa-agent-lab/package-lock.json
+            qa-agent-lab/practice/day46/package-lock.json
+      - name: Install the lab and Chromium
+        run: |
+          npm ci
+          npm ci --prefix practice/day46
+          practice/day46/node_modules/.bin/playwright install --with-deps chromium
+      - name: Check the email after Tab in two fresh browser contexts
+        id: browser
+        env:
+          SCENARIO: ${{ inputs.scenario }}
+        run: node practice/day49/browser.mjs "$SCENARIO"
+      - name: Review the failed run
+        if: ${{ !cancelled() && steps.browser.outcome == 'failure' && steps.browser.outputs.analysis != '' }}
+        env:
+          BROWSER_DIR: ${{ steps.browser.outputs.browser }}
+          ANALYSIS_DIR: ${{ steps.browser.outputs.analysis }}
+          ANALYSIS: ${{ inputs.analysis }}
+          DEEPSEEK_API_KEY: ${{ inputs.analysis == 'live' && secrets.DAY49_DEEPSEEK_API_KEY || '' }}
+          DEEPSEEK_MODEL: ${{ vars.DAY49_DEEPSEEK_MODEL }}
+          DAY49_USD_PER_MILLION_CEILING: ${{ vars.DAY49_USD_PER_MILLION_CEILING }}
+        run: node practice/day49/triage.mjs "$BROWSER_DIR" "$ANALYSIS_DIR" "$ANALYSIS"
+      - name: Record the passing control
+        if: ${{ steps.browser.outcome == 'success' }}
+        run: echo 'Both email checks passed. Failure triage skipped. Provider calls = 0.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the original browser evidence
+        if: ${{ !cancelled() && steps.browser.outputs.browser != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: day49-browser
+          path: qa-agent-lab/${{ steps.browser.outputs.browser }}/
+          retention-days: 7
+      - name: Save the agent review separately
+        if: ${{ !cancelled() && steps.browser.outcome == 'failure' && steps.browser.outputs.analysis != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: day49-review
+          path: qa-agent-lab/${{ steps.browser.outputs.analysis }}/
+          if-no-files-found: error
+          retention-days: 7
