@@ -12,9 +12,11 @@ Your overnight quote test failed. Before stand-up, open the run summary. What ha
 
 | Form and review | Browser job | Agent evidence |
 | --- | --- | --- |
-| Email loss / rules | Failed | Product defect with cited evidence and a next check |
-| Email loss / simulated outage | Failed | Analysis unavailable after two simulated attempts. Inspect the browser evidence. |
-| Fixed form / rules | Passed | Triage skipped |
+| [Email loss / rules](https://github.com/TestAmplify/accelerate/actions/runs/46583955766) | Failed | Product defect with cited evidence and a next check |
+| [Email loss / simulated outage](https://github.com/TestAmplify/accelerate/actions/runs/46583959862) | Failed | Analysis unavailable after two simulated attempts. Inspect the browser evidence. |
+| [Fixed form / rules](https://github.com/TestAmplify/accelerate/actions/runs/46583963363) | Passed | Triage skipped |
+
+The links above open verified course runs. Artifacts are retained for seven days. Run the exercise on your fork for fresh downloadable evidence.
 
 The menu is manual so students control when a runner starts. In a team, the same failure-only review step can follow a scheduled nightly suite. Each run uses the local Meridian teaching fixture and fictional driver data. The required exercises make zero billable AI calls.
 
