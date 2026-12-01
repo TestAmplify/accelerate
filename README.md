@@ -44,6 +44,7 @@ Click your day. Read its instructions, then open the file you need.
 | [Day 47](day-47-defect-report/) | Defect Report Agent | Draft the Meridian report. Find the missing action, attach the verified step and compare the new reproduction steps. |
 | [Day 48](day-48-coverage-analysis/) | Coverage Analysis Agent | Analyze the passing baseline. Choose the higher-risk email gap, add its assertion and compare the expected address with the empty field. |
 | [Day 49](day-49-running-agents-in-ci/) | Running Agents in CI | Read an overnight Meridian failure, inspect the triage evidence, and practice a provider outage |
+| [Day 50](day-50-production-qa-agent-suite/) | Capstone 3 · Production QA Agent Suite | Download the student package and walkthrough PDF. Investigate a missing return reference locally, then optionally run the suite in your own GitHub repository. |
 
 **Framework walkthrough supplement:** Open [Framework Basics](framework-basics/) for the VS Code quote-request exercise shown in the walkthrough. It runs on your computer and includes the inline test, the organized version, and the Playwright HTML report instructions. Follow along in the [live Playwright Framework Guide](https://playwright-framework-guide.vercel.app/).
 

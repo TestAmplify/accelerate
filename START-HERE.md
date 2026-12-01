@@ -82,6 +82,8 @@ For Days 42–45, download and extract the repository, then open `accelerate-mai
 
 Start with [failure triage](day-46-failure-triage/), then [draft the defect report](day-47-defect-report/) and [check the coverage gaps](day-48-coverage-analysis/). Each lesson links to the hosted exercise and the runnable code.
 
+For the [Day 50 capstone](day-50-production-qa-agent-suite/), download the Day 50 student ZIP and open its extracted folder in VS Code. Start with the local returns form. The walkthrough PDF is included. Optional GitHub Actions practice runs in a repository you own.
+
 ## Something did not work
 
 | What you see | What to do |
