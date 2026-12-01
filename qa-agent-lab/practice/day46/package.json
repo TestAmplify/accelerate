@@ -1,0 +1,6 @@
+{
+  "name": "meridian-day46-browser-check",
+  "private": true,
+  "scripts": { "test": "node run.mjs" },
+  "devDependencies": { "@playwright/test": "1.62.1" }
+}

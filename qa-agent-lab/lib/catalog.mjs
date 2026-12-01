@@ -17,7 +17,7 @@ export const agents = [
     icon: "02",
     input: "Failure evidence and expected behavior",
     output: "Classification, evidence, and next checks",
-    tools: ["read_failures", "read_requirements"],
+    tools: ["read_failures", "read_requirements", "read_tests"],
   },
   {
     id: "defect",

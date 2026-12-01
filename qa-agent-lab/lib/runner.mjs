@@ -4,11 +4,14 @@ import { definitions, executeTool } from "./tools.mjs";
 import { matchDemo, demoOutput } from "./examples.mjs";
 import { callProvider, defaultProvider, providerConfig } from "./provider.mjs";
 
+import { classifyPracticeRetention, draftPracticeDefect } from "./day47.mjs";
+import { classifyMeridianFailure } from "./day46-rules.mjs";
+
 const instructions = {
   "test-cases":
     "Draft test cases mapped to supplied requirements. Do not invent requirements, numeric premiums, endpoints, locators, or passed results.",
   triage:
-    "Classify the first failure as product_defect, test_defect, environment, suspected_flake, or insufficient_evidence. Separate observations from hypotheses. A retry pass is not a confirmed flake. Confidence is an uncalibrated estimate, not authorization.",
+    "Compare the requirement, the actual test assertion and the browser observation. Classify the first failure as product_defect, test_defect, environment, suspected_flake, or insufficient_evidence. Separate observations from hypotheses. A retry pass is not a confirmed flake. Confidence is an uncalibrated estimate, not authorization.",
   defect:
     "Draft a defect report from supplied observations. Copy observed steps verbatim with sourceId; never invent reproduction steps. Without observed steps, reproductionStatus is not_established. Mark missing expected behavior or environment explicitly.",
   coverage:
@@ -30,6 +33,21 @@ async function specialist(agent, input, { trace, budget, provider }, handoff) {
         ? "Investigate with approved read-only tools."
         : "Generate one structured response from the supplied packet.",
   });
+  if (mode === "rules") {
+    const readings = {};
+    for (const tool of definitions(agent, packet)) {
+      readings[tool.name] = await executeTool(agent, tool.name, {}, packet, handoff);
+      budget.tools++;
+      event(trace, "tool", agent, { name: tool.name, args: {}, result: readings[tool.name] });
+    }
+    const proposal = agent === "defect"
+      ? draftPracticeDefect(readings)
+      : classifyPracticeRetention({label: packet.label, ...readings.read_failures, ...readings.read_requirements, ...readings.read_tests}) ??
+        classifyMeridianFailure(readings.read_failures, readings.read_requirements, readings.read_tests);
+    const result = validateOutput(agent, proposal, packet);
+    event(trace, "validation", agent, { message: "Local rules decision validated against the supplied evidence." });
+    return result;
+  }
   if (mode === "demo") {
     const example = matchDemo(packet);
     if (!example)
@@ -78,13 +96,14 @@ async function specialist(agent, input, { trace, budget, provider }, handoff) {
     },
   ];
   const tools = stage === "tools" ? definitions(agent, packet) : [];
+  let requestJsonOnly = false;
   for (let step = 0; step < 5; step++) {
     if (budget.calls >= 8)
       throw new Error(
         "The overall model-call budget was reached. Stop and review the evidence.",
       );
     budget.calls++;
-    const finalOnly = step === 4;
+    const finalOnly = requestJsonOnly || step === 4;
     const response = await provider({
       agent,
       providerId: input.provider,
@@ -154,6 +173,14 @@ async function specialist(agent, input, { trace, budget, provider }, handoff) {
     try {
       parsed = JSON.parse(text);
     } catch {
+      // DeepSeek tool turns use free text. One format-only turn can request
+      // JSON mode against the observations already collected, inside the budget.
+      if (input.provider === "deepseek" && tools.length && !finalOnly) {
+        requestJsonOnly = true;
+        event(trace, "format", agent, { message: "Requested a JSON-only final response after an unreadable tool-mode answer." });
+        messages.push({ role: "user", content: "Use the evidence already read. Return the final decision as a single JSON object matching the required schema." });
+        continue;
+      }
       throw new Error(
         "The final response was not valid JSON. No replacement result was generated.",
       );
@@ -172,6 +199,8 @@ export async function runAgent(raw, { provider = callProvider } = {}) {
   const input = runInputSchema.parse(raw),
     trace = [],
     budget = { calls: 0, tools: 0, inputTokens: 0, outputTokens: 0 };
+  if (input.mode === "rules" && (!["triage", "workflow"].includes(input.agent) || input.stage !== "tools"))
+    throw new Error("Local rules require triage or its report workflow with evidence tools.");
   if (input.agent === "workflow" && input.stage !== "tools")
     throw new Error("The specialist handoff uses Tool investigation mode.");
   const start = Date.now();

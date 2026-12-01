@@ -59,7 +59,7 @@ export const packetSchema = z
 export const runInputSchema = z
   .object({
     agent: z.enum(["test-cases", "triage", "defect", "coverage", "workflow"]),
-    mode: z.enum(["demo", "live"]),
+    mode: z.enum(["demo", "live", "rules"]),
     provider: z.enum(["anthropic", "openai", "deepseek"]).optional(),
     stage: z.enum(["structured", "tools"]).default("tools"),
     packet: packetSchema,

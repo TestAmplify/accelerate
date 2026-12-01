@@ -40,6 +40,9 @@ Click your day. Read its instructions, then open the file you need.
 | [Day 43](day-43-giving-agents-tools/) | Giving Agents Tools | Follow real local file, HTTP and SQLite tools and inspect the evidence trace |
 | [Day 44](day-44-human-in-the-loop/) | Human in the Loop | Local rejection, fresh approval, reasons and the saved JSON; Slack optional |
 | [Day 45](day-45-evaluating-your-qa-agent/) | Evaluate Your QA Agent Draft | Review four Meridian cases against two reference checks; calculate precision and recall locally |
+| [Day 46](day-46-failure-triage/) | Failure Triage Agent | Choose the Meridian example, analyze the failure and read the evidence. For a timeout, identify what the tester still needs to check. |
+| [Day 47](day-47-defect-report/) | Defect Report Agent | Draft the Meridian report. Find the missing action, attach the verified step and compare the new reproduction steps. |
+| [Day 48](day-48-coverage-analysis/) | Coverage Analysis Agent | Analyze the passing baseline. Choose the higher-risk email gap, add its assertion and compare the expected address with the empty field. |
 
 **Framework walkthrough supplement:** Open [Framework Basics](framework-basics/) for the VS Code quote-request exercise shown in the walkthrough. It runs on your computer and includes the inline test, the organized version, and the Playwright HTML report instructions. Follow along in the [live Playwright Framework Guide](https://playwright-framework-guide.vercel.app/).
 

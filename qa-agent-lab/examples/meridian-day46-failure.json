@@ -1,0 +1,43 @@
+{
+  "label": "Day 46 · Meridian quote check",
+  "requirements": [
+    {
+      "id": "AC2",
+      "text": "In step 1, name, email, age, and years licensed enable Continue. The values stay visible.",
+      "risk": "medium"
+    }
+  ],
+  "failures": [
+    {
+      "id": "F1",
+      "text": "Continue: assertion expected disabled; browser received enabled."
+    }
+  ],
+  "observedSteps": [
+    {
+      "id": "S1",
+      "action": "Open the Meridian driver form"
+    },
+    {
+      "id": "S2",
+      "action": "Enter name, email, age and years licensed"
+    },
+    {
+      "id": "S3",
+      "action": "Playwright inspected Continue on step 1 and received enabled."
+    }
+  ],
+  "tests": [
+    {
+      "id": "T1",
+      "title": "AC2 — Continue after entering the four driver fields",
+      "assertions": [
+        {
+          "requirementId": "AC2",
+          "text": "expect(Continue).toBeDisabled()"
+        }
+      ],
+      "runStatus": "failed"
+    }
+  ]
+}

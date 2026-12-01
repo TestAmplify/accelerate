@@ -1,0 +1,89 @@
+{
+  "runId": "2185e6e7-3ddf-421a-8ae8-f6d95d1dc608",
+  "packet": {
+    "label": "Day 47 \u00b7 Meridian local practice fixture",
+    "requirements": [
+      {
+        "id": "AC2",
+        "text": "In step 1, name, email, age, and years licensed enable Continue. The values stay visible.",
+        "risk": "medium"
+      }
+    ],
+    "failures": [
+      {
+        "id": "F1",
+        "text": "The email initially matched casey@example.com. After Tab the visible Email field contained an empty string."
+      },
+      {
+        "id": "F2",
+        "text": "The email initially matched casey@example.com. After Tab the visible Email field contained an empty string."
+      },
+      {
+        "id": "ENV",
+        "text": "Local Meridian practice fixture, Chromium 158.0.8127.38. Evidence folder: artifacts/day47/run-AAqHZT/. Files: attempt-1/email-before.png, attempt-1/email-after.png, attempt-1/form.png, attempt-1/trace.zip, attempt-2/email-before.png, attempt-2/email-after.png, attempt-2/form.png, attempt-2/trace.zip."
+      }
+    ],
+    "observedSteps": [
+      {
+        "id": "S1",
+        "action": "Open the driver form on step 1."
+      },
+      {
+        "id": "S2",
+        "action": "Enter Casey Example in Driver name and casey@example.com in Email."
+      },
+      {
+        "id": "S3",
+        "action": "Enter 35 in Driver age and 10 in Years licensed, then press Tab."
+      }
+    ],
+    "tests": [
+      {
+        "id": "T1",
+        "title": "Email retention \u00b7 fresh browser context 1",
+        "assertions": [
+          {
+            "requirementId": "AC2",
+            "text": "Email should still show casey@example.com after leaving Years licensed."
+          }
+        ],
+        "runStatus": "failed"
+      },
+      {
+        "id": "T2",
+        "title": "Email retention \u00b7 fresh browser context 2",
+        "assertions": [
+          {
+            "requirementId": "AC2",
+            "text": "Email should still show casey@example.com after leaving Years licensed."
+          }
+        ],
+        "runStatus": "failed"
+      }
+    ]
+  },
+  "triage": {
+    "summary": "Both fresh contexts lost the email after Tab. The practice form violates the AC2 value-retention requirement.",
+    "evidenceIds": [
+      "AC2",
+      "F1",
+      "F2",
+      "S1",
+      "S2",
+      "S3",
+      "T1",
+      "T2",
+      "ENV"
+    ],
+    "missingInformation": [],
+    "classification": "product_defect",
+    "confidence": "high",
+    "observations": [
+      "The email initially matched casey@example.com. After Tab the visible Email field contained an empty string."
+    ],
+    "hypotheses": [],
+    "nextChecks": [
+      "Review both browser traces and the expected and actual results, then decide whether to approve the practice report."
+    ]
+  }
+}

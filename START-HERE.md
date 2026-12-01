@@ -78,6 +78,10 @@ A `.spec.js` Playwright test runs with `npx playwright test`, not `node`.
 
 For Days 42–45, download and extract the repository, then open `accelerate-main/qa-agent-lab` in VS Code. Do not copy the app into one JavaScript file. Follow [Week 9 start here](week-9-start-here/). The required exercises use no paid API, Slack account or private environment file.
 
+## Week 10 · Use the agents on a failed quote test
+
+Start with [failure triage](day-46-failure-triage/), then [draft the defect report](day-47-defect-report/) and [check the coverage gaps](day-48-coverage-analysis/). Each lesson links to the hosted exercise and the runnable code.
+
 ## Something did not work
 
 | What you see | What to do |

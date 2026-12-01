@@ -1,0 +1,48 @@
+{
+  "baseline": {
+    "status": "passed",
+    "assertions": [
+      {
+        "id": "continue-ready",
+        "line": 16,
+        "code": "await expect(next, 'continue-ready').toBeEnabled();",
+        "status": "passed"
+      }
+    ]
+  },
+  "email": {
+    "status": "failed",
+    "assertions": [
+      {
+        "id": "continue-ready",
+        "line": 16,
+        "code": "await expect(next, 'continue-ready').toBeEnabled();",
+        "status": "passed"
+      },
+      {
+        "id": "email-retained",
+        "line": 21,
+        "code": "await expect(email, 'email-retained').toHaveValue('casey@example.com');",
+        "status": "failed",
+        "received": ""
+      }
+    ]
+  },
+  "name": {
+    "status": "passed",
+    "assertions": [
+      {
+        "id": "continue-ready",
+        "line": 16,
+        "code": "await expect(next, 'continue-ready').toBeEnabled();",
+        "status": "passed"
+      },
+      {
+        "id": "name-retained",
+        "line": 24,
+        "code": "await expect(name, 'name-retained').toHaveValue('Casey Example');",
+        "status": "passed"
+      }
+    ]
+  }
+}

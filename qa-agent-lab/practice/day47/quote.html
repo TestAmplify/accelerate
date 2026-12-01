@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian practice · Driver details</title>
+<style>
+* { box-sizing: border-box } body { margin: 0; background: #f7f3ec; color: #30232b; font: 18px system-ui }
+header { background: #3e2033; color: white; padding: 22px max(6vw,24px); font-weight: 650 }
+main { max-width: 720px; margin: 48px auto; padding: 28px 40px 40px; background: white; border: 1px solid #dacdcf }
+h1 { font: 40px Georgia,serif; margin: 0 0 8px } form { display: grid; gap: 14px; margin-top: 25px }
+label { display: grid; gap: 5px } input,button { font: inherit; padding: 8px; border: 1px solid #967d8d; border-radius: 4px }
+button { justify-self: start; background: #522b44; color: white; padding: 9px 22px } button:disabled { opacity: .5 }
+</style>
+<header>Meridian · Local training fixture</header>
+<main><h1>Driver details</h1><p>Step 1 of the practice quote. Use fictional details.</p>
+<form>
+<label>Driver name<input id="name" autocomplete="off" required></label>
+<label>Email<input id="email" type="email" autocomplete="off" required></label>
+<label>Driver age<input id="age" type="number" required></label>
+<label>Years licensed<input id="years" type="number" required></label>
+<button type="button" disabled>Continue</button>
+</form></main>
+<script>
+const form = document.querySelector('form');
+function updateContinue() { form.querySelector('button').disabled = !form.checkValidity(); }
+form.addEventListener('input', updateContinue);
+// Intentional Day 47 practice defect on leaving the completed years field.
+form.elements.years.addEventListener('blur', () => {
+  if (form.elements.years.value) form.elements.email.value = '';
+  updateContinue();
+});
+</script></html>

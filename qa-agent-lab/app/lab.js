@@ -217,6 +217,7 @@ function Result({ run }) {
             <>
               <hr />
               <Defect result={r.defect} />
+              <p className="subtle">{r.defect.summary}</p>
               <MissingInformation result={r.defect} />
             </>
           ) : (
@@ -431,6 +432,9 @@ export default function Lab() {
               {label}
             </button>
           ))}
+          <a href="/failure-triage">Failure triage</a>
+          <a href="/defect-report">Defect report</a>
+          <a href="/coverage-analysis">Coverage analysis</a>
           <span className="connection">
             {status?.liveConfigured
               ? "Live API configured"
@@ -571,7 +575,10 @@ export default function Lab() {
                       setProviderId(r.provider || "anthropic");
                       setInput(pretty(r.packet));
                       setExample(examples.find((item) => pretty(item.packet) === pretty(r.packet))?.id || "product");
-                      setMode(r.mode);
+                      if (r.mode === "rules") {
+                        setMode("demo");
+                        setInput(pretty(examples.find(item => item.id === "product").packet));
+                      } else setMode(r.mode);
                       setStage(r.stage);
                     }}
                   >
@@ -585,7 +592,12 @@ export default function Lab() {
               </details>
             </aside>
             <div className="work-main">
-              <section className="card configuration">
+              {run?.mode === "rules" ? (
+                <section className="card configuration">
+                  <h2>{run.agent === "workflow" ? "Day 47 · Meridian defect review" : "Day 46 · Meridian failure triage"}</h2>
+                  {run.agent === "workflow" ? <p>Inspect the evidence and proposed report. Request review when the draft is ready for a tester.</p> : <p>This decision came from the local Playwright run. Read the evidence below, then rerun the test in your terminal with <code>npm test</code> from the Day 46 folder.</p>}
+                </section>
+              ) : (<section className="card configuration">
                 <div className="row spread">
                   <div>
                     <p className="eyebrow">Day {selected.day}</p>
@@ -756,7 +768,7 @@ export default function Lab() {
                     Bounded tools. Draft output. Human approval.
                   </span>
                 </div>
-              </section>
+              </section>)}
               {run && (
                 <section className="card output" aria-live="polite">
                   <div className="row spread">
@@ -769,7 +781,7 @@ export default function Lab() {
                       </h2>
                     </div>
                     <span className="tag">
-                      {run.mode === "demo" ? "NO AI CALL" : "LIVE RESULT"}
+                      {run.mode === "rules" ? "LOCAL RULES" : run.mode === "demo" ? "NO AI CALL" : "LIVE RESULT"}
                     </span>
                   </div>
                   <div className="run-meta">
@@ -986,7 +998,7 @@ export default function Lab() {
                   <div className="artifact" key={a.id}>
                     <p>
                       <strong>
-                        {a.result.title ||
+                        {a.result.defect?.title || a.result.title ||
                           a.result.summary ||
                           "Approved workflow draft"}
                       </strong>
