@@ -4,6 +4,8 @@ Simple examples to copy, run, and change while you follow the lessons.
 
 **New here? [Start here: copy code into VS Code](START-HERE.md).**
 
+[Browse apps, downloads, and practice resources by day](portal-resources/)
+
 ## Choose your lesson
 
 Click your day. Read its instructions, then open the file you need.
